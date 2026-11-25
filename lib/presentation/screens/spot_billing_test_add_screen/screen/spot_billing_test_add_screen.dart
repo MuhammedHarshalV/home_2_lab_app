@@ -206,8 +206,7 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                                                   focusColor:
                                                       Colors.transparent,
                                                   onTap: () async {
-                                                    if (timerState.isRunning ==
-                                                            false &&
+                                                    if (!timerState.isRunning &&
                                                         testMasterState
                                                                 .isSync !=
                                                             'Yes') {
@@ -217,116 +216,138 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                                                       );
                                                       return;
                                                     }
+
                                                     if (testMasterState
-                                                            .isSync !=
+                                                            .isSync ==
                                                         'Yes') {
-                                                      final testMasterController2 =
-                                                          ref.read(
-                                                            addTestScreenProvider
-                                                                .notifier,
-                                                          );
-                                                      await testMasterController2
-                                                          .removeTestsToTemperary(
-                                                            test: testMasterState
-                                                                .testMasterListSelectedNewPrice[index],
-                                                          );
-                                                      final uniqueIds =
-                                                          <dynamic>{};
-                                                      final testMasterState2 =
-                                                          ref.read(
-                                                            addTestScreenProvider,
-                                                          );
-
-                                                      final testList =
-                                                          testMasterState2
-                                                              .testMasterListSelected
-                                                              .where(
-                                                                (e) => uniqueIds
-                                                                    .add(
-                                                                      e.testKey,
-                                                                    ),
-                                                              )
-                                                              .map(
-                                                                (e) => {
-                                                                  'TestId':
-                                                                      e.testKey,
-                                                                },
-                                                              )
-                                                              .toList();
-                                                      log(
-                                                        'selected lists : ${testList.toString()} \n length : ${testList.length}',
-                                                      );
-                                                      final totalAmount =
-                                                          testMasterState2
-                                                              .testMasterListSelected
-                                                              .fold<num>(
-                                                                0,
-                                                                (sum, test) =>
-                                                                    sum +
-                                                                    (test.testRate ??
-                                                                        0),
-                                                              );
-                                                      testMasterController.updatestate(
-                                                        testMasterListSelectedNewPrice:
-                                                            testMasterState2
-                                                                .testMasterListSelected,
-                                                        grosAmount: totalAmount,
-                                                      );
-                                                      await testMasterController
-                                                          .updateNetBalanceAmounts();
-                                                      if (homeState
-                                                          .allBookingDetails
-                                                          .isEmpty) {
-                                                        AppMessage.show(
-                                                          context,
-                                                          'No booking details found.',
-                                                        );
-                                                        return;
-                                                      }
-
-                                                      int indexget =
-                                                          homeState
-                                                              .allBookingDetails
-                                                              .last
-                                                              .indexClick ??
-                                                          0;
-                                                      await homeController.updatePatient(
-                                                        index: hiveIndex == null
-                                                            ? indexget
-                                                            : hiveIndex!,
-                                                        testlists: testList,
-                                                        discAmt:
-                                                            num.tryParse(
-                                                              testMasterState2
-                                                                  .discountAmountController
-                                                                  .text,
-                                                            ) ??
-                                                            0,
-                                                        balance:
-                                                            testMasterState2
-                                                                .balanceAmount,
-                                                        netAmt: testMasterState2
-                                                            .netAmount,
-                                                        paidAmt:
-                                                            testMasterState2
-                                                                .amountPaid,
-                                                        grossAmt:
-                                                            testMasterState2
-                                                                .totalPrice,
-                                                        servChrge:
-                                                            num.tryParse(
-                                                              testMasterState2
-                                                                  .servicesnargeController
-                                                                  .text,
-                                                            ) ??
-                                                            0,
-                                                      );
-                                                    } else {
                                                       AppMessage.show(
                                                         context,
                                                         'Bill is already synced.',
                                                       );
+                                                      return;
                                                     }
+
+                                                    // Remove selected test
+                                                    final controller = ref.read(
+                                                      addTestScreenProvider
+                                                          .notifier,
+                                                    );
+
+                                                    await controller
+                                                        .removeTestsToTemperary(
+                                                          test: testMasterState
+                                                              .testMasterListSelectedNewPrice[index],
+                                                        );
+
+                                                    // Recalculate gross, net and balance amounts
+                                                    await controller
+                                                        .updateNetBalanceAmounts();
+
+                                                    // IMPORTANT: Read the latest state AFTER calculation
+                                                    var latestState = ref.read(
+                                                      addTestScreenProvider,
+                                                    );
+
+                                                    // Keep displayed price list updated
+                                                    controller.updatestate(
+                                                      testMasterListSelectedNewPrice:
+                                                          latestState
+                                                              .testMasterListSelected,
+                                                    );
+
+                                                    latestState = ref.read(
+                                                      addTestScreenProvider,
+                                                    );
+
+                                                    // Prepare updated test list
+                                                    final uniqueIds =
+                                                        <dynamic>{};
+
+                                                    final testList = latestState
+                                                        .testMasterListSelected
+                                                        .where(
+                                                          (e) => uniqueIds.add(
+                                                            e.testKey,
+                                                          ),
+                                                        )
+                                                        .map(
+                                                          (e) => {
+                                                            'TestId': e.testKey,
+                                                          },
+                                                        )
+                                                        .toList();
+
+                                                    log(
+                                                      'Updated test list: $testList',
+                                                    );
+                                                    log(
+                                                      'Gross Amount: ${latestState.totalPrice}',
+                                                    );
+                                                    log(
+                                                      'Net Amount: ${latestState.netAmount}',
+                                                    );
+                                                    log(
+                                                      'Balance Amount: ${latestState.balanceAmount}',
+                                                    );
+
+                                                    // Get latest patient details
+                                                    final latestHomeState = ref
+                                                        .read(
+                                                          homeScreenProvider,
+                                                        );
+
+                                                    if (latestHomeState
+                                                        .allBookingDetails
+                                                        .isEmpty) {
+                                                      AppMessage.show(
+                                                        context,
+                                                        'No booking details found.',
+                                                      );
+                                                      return;
+                                                    }
+
+                                                    final patientIndex =
+                                                        hiveIndex ??
+                                                        latestHomeState
+                                                            .allBookingDetails
+                                                            .last
+                                                            .indexClick;
+
+                                                    if (patientIndex == null) {
+                                                      AppMessage.show(
+                                                        context,
+                                                        'Patient index not found.',
+                                                      );
+                                                      return;
+                                                    }
+
+                                                    // Update patient in Hive
+                                                    await homeController.updatePatient(
+                                                      index: patientIndex,
+                                                      testlists: testList,
+                                                      discAmt:
+                                                          num.tryParse(
+                                                            latestState
+                                                                .discountAmountController
+                                                                .text,
+                                                          ) ??
+                                                          0,
+                                                      balance: latestState
+                                                          .balanceAmount,
+                                                      netAmt:
+                                                          latestState.netAmount,
+                                                      paidAmt: latestState
+                                                          .amountPaid,
+                                                      grossAmt: latestState
+                                                          .totalPrice,
+                                                      servChrge:
+                                                          num.tryParse(
+                                                            latestState
+                                                                .servicesnargeController
+                                                                .text,
+                                                          ) ??
+                                                          0,
+                                                    );
                                                   },
 
                                                   child: Icon(
@@ -467,12 +488,7 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                   ),
                 ),
 
-                Flexible(
-                  fit: FlexFit.loose,
-                  child: SingleChildScrollView(
-                    child: PatientDetailsBelowCard(index: hiveIndex),
-                  ),
-                ),
+                PatientDetailsBelowCard(index: hiveIndex),
               ],
             ),
           ),

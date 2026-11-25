@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:icon_infoware/controller/add_test_screen_controller/add_test_screen_controller.dart';
 import 'package:icon_infoware/controller/color_controller/color_controller.dart';
 import 'package:icon_infoware/controller/home_screen_controller/home_screen_controller.dart';
+import 'package:icon_infoware/controller/payment_controller/payment_controller.dart';
 import 'package:icon_infoware/controller/timer_controller/timer_controller.dart';
 import 'package:icon_infoware/core/constants/app_constants.dart';
 import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
@@ -281,6 +282,9 @@ class PatientDetailsBelowCard extends ConsumerWidget {
                       );
                       ref.invalidate(addTestScreenProvider);
                     } else {
+                      ref
+                          .read(paymentScreenProvider.notifier)
+                          .clearPaymentState();
                       context.pop();
                       ref.invalidate(addTestScreenProvider);
                     }
