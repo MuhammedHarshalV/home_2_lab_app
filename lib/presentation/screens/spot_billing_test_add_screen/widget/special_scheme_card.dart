@@ -6,6 +6,7 @@ import 'package:icon_infoware/controller/add_test_screen_controller/add_test_scr
 import 'package:icon_infoware/controller/color_controller/color_controller.dart';
 import 'package:icon_infoware/controller/home_screen_controller/home_screen_controller.dart';
 import 'package:icon_infoware/controller/timer_controller/timer_controller.dart';
+import 'package:icon_infoware/core/constants/app_constants.dart';
 import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
 import 'package:icon_infoware/core/themes/colors.dart';
 import 'package:icon_infoware/models/spot_billing/done_by_search_response_model.dart';
@@ -70,7 +71,9 @@ class SpecialSchemeCard extends ConsumerWidget {
           // 2. Don't allow selection before Start
           // --------------------------------------------------
 
-          if (!timerState.isRunning && addTestState.isSync != 'Yes') {
+          if (AppConstants.isTime &&
+              !timerState.isRunning &&
+              addTestState.isSync != 'Yes') {
             AppMessage.show(context, "You must press the Start button first.");
 
             final oldPatient = homeState.allBookingDetails[indexClick];

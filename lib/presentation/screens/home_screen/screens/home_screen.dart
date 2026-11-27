@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:icon_infoware/controller/color_controller/color_controller.dart';
 import 'package:icon_infoware/controller/home_screen_controller/home_screen_controller.dart';
 import 'package:icon_infoware/controller/order_details_screen_controller/order_details_screen_controller.dart';
+import 'package:icon_infoware/core/constants/app_constants.dart';
 
 import 'package:icon_infoware/core/themes/colors.dart';
 import 'package:icon_infoware/presentation/screens/home_screen/widget/patient_details_list_shimmer.dart';
@@ -54,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
                   spacing: 10,
                   children: [
                     SizedBox(height: .1),
-                    ActiveSessionCard(),
+                    if (AppConstants.isTime) ActiveSessionCard(),
 
                     Row(
                       spacing: 10,

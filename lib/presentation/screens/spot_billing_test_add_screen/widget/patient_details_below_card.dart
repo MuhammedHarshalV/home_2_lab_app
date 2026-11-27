@@ -216,7 +216,8 @@ class PatientDetailsBelowCard extends ConsumerWidget {
                 hoverColor: Colors.transparent,
                 focusColor: Colors.transparent,
                 onTap: () async {
-                  if (timerState.isRunning == false &&
+                  if (AppConstants.isTime &&    
+                      timerState.isRunning == false &&
                       testAddState.isSync != 'Yes') {
                     AppMessage.show(
                       context,

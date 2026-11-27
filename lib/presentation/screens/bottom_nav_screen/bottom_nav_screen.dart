@@ -63,7 +63,7 @@ class BottomNavScreen extends ConsumerWidget {
           stateManagement: true,
           onItemSelected: (index) {
             if (index == 1) {
-              if (timerState.isRunning == false) {
+              if (AppConstants.isTime && timerState.isRunning == false) {
                 AppMessage.show(
                   context,
                   "Please press the Start button first.",

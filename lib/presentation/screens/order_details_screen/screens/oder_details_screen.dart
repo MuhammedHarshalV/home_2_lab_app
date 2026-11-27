@@ -157,7 +157,8 @@ class OderDetailsScreen extends ConsumerWidget {
                 floatingActionButton: paymentState.patientList.isEmpty
                     ? FloatingActionButton(
                         onPressed: () {
-                          if (timerState.isRunning == false) {
+                          if (AppConstants.isTime &&
+                              timerState.isRunning == false) {
                             AppMessage.show(
                               context,
                               "Please press the Start button first.",

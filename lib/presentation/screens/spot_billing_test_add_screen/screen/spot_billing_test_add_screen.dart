@@ -9,6 +9,7 @@ import 'package:icon_infoware/controller/bottom_nav_screen/bottom_nav_controller
 import 'package:icon_infoware/controller/color_controller/color_controller.dart';
 import 'package:icon_infoware/controller/home_screen_controller/home_screen_controller.dart';
 import 'package:icon_infoware/controller/timer_controller/timer_controller.dart';
+import 'package:icon_infoware/core/constants/app_constants.dart';
 
 import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
 import 'package:icon_infoware/core/routes/app_route_names.dart';
@@ -206,7 +207,8 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                                                   focusColor:
                                                       Colors.transparent,
                                                   onTap: () async {
-                                                    if (!timerState.isRunning &&
+                                                    if (AppConstants.isTime &&
+                                                        !timerState.isRunning &&
                                                         testMasterState
                                                                 .isSync !=
                                                             'Yes') {
@@ -384,7 +386,8 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                   hoverColor: Colors.transparent,
                   focusColor: Colors.transparent,
                   onTap: () {
-                    if (timerState.isRunning == false &&
+                    if (AppConstants.isTime &&
+                        timerState.isRunning == false &&
                         testMasterState.isSync != 'Yes') {
                       AppMessage.show(
                         context,
