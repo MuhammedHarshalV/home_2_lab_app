@@ -34,7 +34,7 @@ class PatientDetailsCard extends ConsumerWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.borderColor),
-
+        color: AppColors.appWhite,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(

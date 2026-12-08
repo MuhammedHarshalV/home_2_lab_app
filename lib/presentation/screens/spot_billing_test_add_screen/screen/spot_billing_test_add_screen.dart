@@ -45,7 +45,7 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
         top: false,
         child: Scaffold(
           resizeToAvoidBottomInset: true,
-          backgroundColor: AppColors.appWhite,
+          backgroundColor: AppColors.appBackgroundColor,
           appBar: CommonAppbar(
             onBack: () async {
               bottomNavController.setIndex(0);
@@ -427,6 +427,7 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: colorState.primaryColor),
+                          color: AppColors.appWhite,
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -471,6 +472,7 @@ class SpotBillingTestAddScreen extends ConsumerWidget {
                               border: Border.all(
                                 color: colorState.primaryColor,
                               ),
+                              color: AppColors.appWhite,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(

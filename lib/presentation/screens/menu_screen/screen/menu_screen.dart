@@ -56,7 +56,7 @@ class MenuScreen extends ConsumerWidget {
       ),
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: AppColors.appBackgroundColor,
 
           body: CustomScrollView(
             slivers: [

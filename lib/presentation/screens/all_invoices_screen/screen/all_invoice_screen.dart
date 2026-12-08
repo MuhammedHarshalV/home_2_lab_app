@@ -24,7 +24,7 @@ class AllInvoiceScreen extends ConsumerWidget {
       child: SafeArea(
         top: false,
         child: Scaffold(
-          backgroundColor: AppColors.appWhite,
+       backgroundColor: AppColors.appBackgroundColor,
           appBar: CommonAppbar(),
           body: details.isEmpty
               ? Center(child: Text('No invoices available.'))

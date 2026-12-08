@@ -37,7 +37,7 @@ class HomeScreen extends ConsumerWidget {
       child: SafeArea(
         top: false,
         child: Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: AppColors.appBackgroundColor,
           appBar: CommonAppbar(showBackButton: false, shape: true),
 
           body: Padding(
