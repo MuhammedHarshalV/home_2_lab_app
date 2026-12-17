@@ -129,14 +129,6 @@ class PaymentCompletionScreen extends ConsumerWidget {
 
                         if (!context.mounted) return;
 
-                        // API failed: keep the screen open so the user can retry.
-                        if (!isSync) {
-                          paymentController.updateState(
-                            isPaymentCompletion: false,
-                          );
-                          return;
-                        }
-
                         final updatedPatients = ref
                             .read(paymentScreenProvider)
                             .patientList;
@@ -154,7 +146,7 @@ class PaymentCompletionScreen extends ConsumerWidget {
                           await homeController.updatePatient(
                             index: patient.indexClick!,
                             isCompleted: 'Yes',
-                            isSync: 'Yes',
+                            isSync: isSync ? 'Yes' : 'No',
                             timeToSave: time,
                             dateToSave: date,
                             primaryPaid: patient.primaryPaid,
@@ -169,8 +161,14 @@ class PaymentCompletionScreen extends ConsumerWidget {
 
                         if (!context.mounted) return;
 
-                        paymentController.clearPaymentState();
-                        context.pop();
+                        if (isSync) {
+                          paymentController.clearPaymentState();
+                          context.pop();
+                        } else {
+                          paymentController.updateState(
+                            isPaymentCompletion: false,
+                          );
+                        }
                       } catch (e) {
                         debugPrint('Payment completion error: $e');
 

@@ -37,13 +37,28 @@ class TypeTextFormField extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
       child: TextFormField(
-        readOnly: isReadOnly ? true : false,
         controller: textController,
+        readOnly: isReadOnly,
         onChanged: onChanged,
+
+        onTap: () {
+          if (isReadOnly && dropDown != null && dropDown!.isNotEmpty) {
+            final RenderBox box = context.findRenderObject() as RenderBox;
+
+            final Offset position = box.localToGlobal(Offset.zero);
+
+            showDropDown(
+              context,
+              Offset(position.dx, position.dy + box.size.height),
+              dropDown!,
+            );
+          }
+        },
+
         onTapOutside: (_) {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        // VALIDATION ONLY HERE
+
         validator: isRequired
             ? (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -52,64 +67,47 @@ class TypeTextFormField extends ConsumerWidget {
                 return null;
               }
             : null,
+
         keyboardType: isNumberInput ? TextInputType.number : TextInputType.text,
+
         inputFormatters: isNumberInput
             ? [FilteringTextInputFormatter.digitsOnly]
             : null,
+
         decoration: InputDecoration(
           prefixIcon: isPreffix
               ? Icon(Icons.person_2_outlined, color: colorState.primaryColor)
               : null,
+
           suffixIcon: isSuffix
-              ? GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (!context.mounted) return;
-
-                      final RenderBox box =
-                          context.findRenderObject() as RenderBox;
-                      final Offset position = box.localToGlobal(Offset.zero);
-
-                      showDropDown(
-                        context,
-                        Offset(position.dx, position.dy + box.size.height),
-                        dropDown ?? [],
-                      );
-                    });
-                  },
-                  child: Icon(Icons.arrow_drop_down, color: AppColors.appBlack),
-                )
+              ? Icon(Icons.arrow_drop_down, color: colorState.primaryColor)
               : null,
+
           border: InputBorder.none,
           hintText: hintText,
           hintStyle: TextStyle(color: AppColors.appBlack),
-          labelText: null,
-
-          labelStyle: TextStyle(color: colorState.primaryColor),
-          floatingLabelStyle: TextStyle(color: colorState.primaryColor),
-
           filled: true,
           fillColor: colorState.secondaryColor,
 
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none, // no visible border line
+            borderSide: BorderSide.none,
           ),
+
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
+
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.red),
           ),
+
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.red),
           ),
-
-          errorStyle: TextStyle(color: Colors.red),
         ),
       ),
     );
@@ -142,7 +140,6 @@ class TypeTextFormField extends ConsumerWidget {
     if (!context.mounted || selected == null) return;
 
     textController.text = selected;
-
     onChanged?.call(selected);
   }
 }

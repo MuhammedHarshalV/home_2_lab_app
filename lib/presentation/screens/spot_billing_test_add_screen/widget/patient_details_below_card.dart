@@ -67,16 +67,20 @@ class PatientDetailsBelowCard extends ConsumerWidget {
 
             Expanded(
               child: InkWell(
-                onTap: () async {
-                  await testAddController.storingAndFetchingDiscount();
+                onTap: testAddState.isSync == 'Yes'
+                    ? () {
+                        AppMessage.show(context, 'Bill is already synced.');
+                      }
+                    : () async {
+                        await testAddController.storingAndFetchingDiscount();
 
-                  if (!context.mounted) return;
+                        if (!context.mounted) return;
 
-                  showDialog(
-                    context: context,
-                    builder: (_) => DiscountDialog(index: patientIndex),
-                  );
-                },
+                        showDialog(
+                          context: context,
+                          builder: (_) => DiscountDialog(index: patientIndex),
+                        );
+                      },
                 child: Container(
                   height: 30,
                   decoration: BoxDecoration(
@@ -99,12 +103,17 @@ class PatientDetailsBelowCard extends ConsumerWidget {
 
             Expanded(
               child: InkWell(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (_) => ServiceChangeDialog(index: patientIndex),
-                  );
-                },
+                onTap: testAddState.isSync == 'Yes'
+                    ? () {
+                        AppMessage.show(context, 'Bill is already synced.');
+                      }
+                    : () {
+                        showDialog(
+                          context: context,
+                          builder: (_) =>
+                              ServiceChangeDialog(index: patientIndex),
+                        );
+                      },
                 child: Container(
                   height: 30,
                   decoration: BoxDecoration(
@@ -216,7 +225,7 @@ class PatientDetailsBelowCard extends ConsumerWidget {
                 hoverColor: Colors.transparent,
                 focusColor: Colors.transparent,
                 onTap: () async {
-                  if (AppConstants.isTime &&    
+                  if (AppConstants.isTime &&
                       timerState.isRunning == false &&
                       testAddState.isSync != 'Yes') {
                     AppMessage.show(

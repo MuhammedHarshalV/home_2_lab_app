@@ -6,6 +6,7 @@ import 'package:hive/hive.dart';
 import 'package:icon_infoware/apis/home_screen/patient_booking_details_api.dart';
 import 'package:icon_infoware/apis/home_screen/patient_work_add_remove_api.dart';
 import 'package:icon_infoware/controller/home_screen_controller/home_screen_state.dart';
+import 'package:icon_infoware/core/constants/app_constants.dart';
 import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
 import 'package:icon_infoware/core/services/network_services/connection_checking.dart';
 import 'package:icon_infoware/models/home_screen/booking_patient_response_model.dart';
@@ -97,7 +98,7 @@ class HomeScreenController extends StateNotifier<HomeScreenState> {
           'urgent': 0,
           'dob': '',
           'upiReferenceId': '',
-          'driverId': '',
+          'driverId': patient.driverId?.toString() ?? "0",
           'techId': '',
           'grossAmt': 0,
           'discAmt': 0,
@@ -118,10 +119,11 @@ class HomeScreenController extends StateNotifier<HomeScreenState> {
           "specialSchemeName": '',
           "rateIdSelected": 0,
           "specialSchemeID": 0,
+
           // Save test list also
-          'testlists': [
-            {"TestId": '0'},
-          ],
+          "testlists": patient.testIds == null
+              ? []
+              : patient.testIds!.map((id) => {'TestId': id}).toList(),
         });
         final data = Map<String, dynamic>.from(box.get(key));
         data['indexClick'] = key;
@@ -428,7 +430,7 @@ class HomeScreenController extends StateNotifier<HomeScreenState> {
         patImg: item['patImg'],
         urgent: item['urgent'],
         dob: item['dob'],
-        driverId: item['driverId'],
+        driverId: item['driverId']?.toString() ?? '',
         techId: item['techId'],
         grossAmt: item['grossAmt'],
         discAmt: item['discAmt'],
@@ -480,6 +482,9 @@ class HomeScreenController extends StateNotifier<HomeScreenState> {
     for (final patient in patients) {
       if (patient.flag == '1' || patient.flag == 1) {
         upcomingBookingList.add(patient);
+      } else if (patient.isClosed != 'Yes' &&
+          patient.driverId == AppConstants.userId) {
+        patientBookingList.add(patient);
       } else if (patient.isSync == 'Yes' && patient.isClosed != 'Yes') {
         completedList.add(patient);
       } else if (patient.isSync != 'Yes' && patient.isClosed != 'Yes') {

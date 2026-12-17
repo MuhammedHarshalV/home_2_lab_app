@@ -32,7 +32,12 @@ class SplashNotifierController extends StateNotifier<SplashState> {
     final String? baseUrl = prefs.getString('BaseURL');
     final String? upiId = prefs.getString('upiId');
     final String? userId = prefs.getString('userId');
+    final bool? isTimer = prefs.getBool('timerCard');
+    if ((isTimer ?? false) && (isTimer != null)) {
+      AppConstants.isTime = isTimer;
 
+      log('isTimer : $isTimer');
+    }
     if ((upiId ?? '').isNotEmpty && (upiId != null)) {
       AppConstants.upiPaymentId = upiId;
 

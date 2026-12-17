@@ -20,6 +20,8 @@ class PatientWorkAddRemoveApi {
           "BookNo": bookNo,
           "UsrId": int.tryParse(AppConstants.userId),
           "DevCode": AppConstants.deviceID,
+          "branchid": AppConstants.branchID,
+          "yearid": AppConstants.yearId,
         },
 
         url: ApiConstants.workAddAndRemove,

@@ -1,8 +1,3 @@
-// To parse this JSON data, do
-//
-// final searchPatientResponseModel =
-//     searchPatientResponseModelFromJson(jsonString);
-
 import 'dart:convert';
 
 SearchPatientResponseModel searchPatientResponseModelFromJson(String str) =>
@@ -14,8 +9,19 @@ String searchPatientResponseModelToJson(SearchPatientResponseModel data) =>
 class SearchPatientResponseModel {
   bool? success;
   List<PatientsList>? patientsList;
+  int? totalRecords;
+  int? pageNumber;
+  int? pageSize;
+  int? totalPages;
 
-  SearchPatientResponseModel({this.success, this.patientsList});
+  SearchPatientResponseModel({
+    this.success,
+    this.patientsList,
+    this.totalRecords,
+    this.pageNumber,
+    this.pageSize,
+    this.totalPages,
+  });
 
   factory SearchPatientResponseModel.fromJson(Map<String, dynamic> json) =>
       SearchPatientResponseModel(
@@ -25,13 +31,19 @@ class SearchPatientResponseModel {
             : List<PatientsList>.from(
                 json["Patients_List"].map((x) => PatientsList.fromJson(x)),
               ),
+        totalRecords: (json["TotalRecords"] as num?)?.toInt(),
+        pageNumber: (json["PageNumber"] as num?)?.toInt(),
+        pageSize: (json["PageSize"] as num?)?.toInt(),
+        totalPages: (json["TotalPages"] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {
     "Success": success,
-    "Patients_List": patientsList == null
-        ? []
-        : List<dynamic>.from(patientsList!.map((x) => x.toJson())),
+    "Patients_List": patientsList?.map((x) => x.toJson()).toList() ?? [],
+    "TotalRecords": totalRecords,
+    "PageNumber": pageNumber,
+    "PageSize": pageSize,
+    "TotalPages": totalPages,
   };
 }
 
@@ -70,16 +82,20 @@ class PatientsList {
     discAmt: (json["DiscAmt"] as num?) ?? 0,
     scharge: (json["Scharge"] as num?) ?? 0,
     patId: json["patId"]?.toString(),
-    namePrefix: json["NamePrefix"],
-    patName: json["patName"],
-    patAddress: json["patAddress"],
-    patEmail: json["patEmail"],
-    patPhno: json["patPhno"],
-    patAge: json["patAge"],
-    patAgehead: json["patAgehead"],
-    patGender: json["patGender"],
-    passport: json["Passport"],
-    dob: json["Dob"] == null ? null : DateTime.tryParse(json["Dob"]),
+    namePrefix: json["NamePrefix"]?.toString(),
+    patName: json["patName"]?.toString(),
+    patAddress: json["patAddress"]?.toString(),
+    patEmail: json["patEmail"]?.toString(),
+    patPhno: json["patPhno"]?.toString(),
+    patAge: json["patAge"] is num
+        ? json["patAge"]
+        : num.tryParse(json["patAge"]?.toString() ?? ''),
+    patAgehead: json["patAgehead"]?.toString(),
+    patGender: json["patGender"]?.toString(),
+    passport: json["Passport"]?.toString(),
+    dob: json["Dob"] == null || json["Dob"].toString().isEmpty
+        ? null
+        : DateTime.tryParse(json["Dob"].toString()),
   );
 
   Map<String, dynamic> toJson() => {
@@ -101,6 +117,7 @@ class PatientsList {
   @override
   String toString() {
     return 'PatientsList('
+        'patId: $patId, '
         'patName: $patName, '
         'patAge: $patAge, '
         'patGender: $patGender, '

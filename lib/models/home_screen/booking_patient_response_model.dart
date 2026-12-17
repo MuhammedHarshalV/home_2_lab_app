@@ -54,7 +54,9 @@ class BookPatientDetail {
   String? bookAbhmid;
   String? smplMode;
   String? remarks;
+  int? driverId;
   num? flag;
+  List<int>? testIds;
 
   BookPatientDetail({
     this.bookNo,
@@ -74,7 +76,9 @@ class BookPatientDetail {
     this.bookAbhmid,
     this.smplMode,
     this.remarks,
+    this.driverId,
     this.flag,
+    this.testIds,
   });
 
   factory BookPatientDetail.fromJson(Map<String, dynamic> json) =>
@@ -96,7 +100,11 @@ class BookPatientDetail {
         bookAbhmid: json["BookAbhmid"],
         smplMode: json["SmplMode"],
         remarks: json["Remarks"],
+        driverId: json["DriverId"],
         flag: json["Flag"],
+        testIds: json["TestIds"] == null
+            ? []
+            : List<int>.from(json["TestIds"]!.map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -117,6 +125,10 @@ class BookPatientDetail {
     "BookAbhmid": bookAbhmid,
     "SmplMode": smplMode,
     "Remarks": remarks,
+    "DriverId": driverId,
     "Flag": flag,
+    "TestIds": testIds == null
+        ? []
+        : List<dynamic>.from(testIds!.map((x) => x)),
   };
 }

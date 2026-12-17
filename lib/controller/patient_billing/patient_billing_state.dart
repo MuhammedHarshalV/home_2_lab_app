@@ -3,6 +3,9 @@ import 'package:icon_infoware/models/spot_billing/done_by_search_response_model.
 import 'package:icon_infoware/models/spot_billing/search_patient_response_model.dart';
 
 class PatientBillingState {
+  final int totalPages;
+  final bool isPaginationLoading;
+  final int page;
   final TextEditingController patientSearchController;
   final TextEditingController patientDetailsController;
   final TextEditingController patientNameController;
@@ -37,6 +40,11 @@ class PatientBillingState {
   final bool isUrgent;
 
   PatientBillingState({
+    this.isPaginationLoading = false,
+
+    this.page = 1,
+
+    this.totalPages = 0,
     // this.age = '',
     this.searchPatientList = const [],
     this.doneByAccountListApi = const [],
@@ -79,6 +87,9 @@ class PatientBillingState {
     TextEditingController? passPortNumberController,
     TextEditingController? noteController,
     String? ageByYear,
+    bool? isPaginationLoading,
+    int? page,
+    int? totalPages,
     TextEditingController? genderController,
     TextEditingController? ageController,
     TextEditingController? outDoctorController,
@@ -126,6 +137,9 @@ class PatientBillingState {
       doneByController: doneByController ?? this.doneByController,
       searchPatientList: searchPatientList ?? this.searchPatientList,
       doneByAccountListApi: doneByAccountListApi ?? this.doneByAccountListApi,
+      isPaginationLoading: isPaginationLoading ?? this.isPaginationLoading,
+      page: page ?? this.page,
+      totalPages: totalPages ?? this.totalPages,
       doneByAccountListSearch:
           doneByAccountListSearch ?? this.doneByAccountListSearch,
 

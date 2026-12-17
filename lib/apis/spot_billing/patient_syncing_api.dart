@@ -72,7 +72,7 @@ class PatientSyncingApi {
         body: {
           "YrId": AppConstants.yearId,
           "BrId": int.tryParse(AppConstants.branchID) ?? 0,
-          "DevCode": AppConstants.deviceID,
+          "DevCode": AppConstants.devCode,
           "Pat_List": patList,
         },
       );

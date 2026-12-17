@@ -14,7 +14,7 @@ import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
 
 import 'package:icon_infoware/core/themes/colors.dart';
 import 'package:icon_infoware/models/patient_bill_syncing_model/patient_bill_syncing_model.dart';
-import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/above_bill_card.dart';
+
 
 import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/bill_info_card.dart';
 import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/hitech_demo_card.dart';

@@ -411,15 +411,14 @@ class MenuScreen extends ConsumerWidget {
                         ),
                       ),
 
-                      buildSettingsItem(
-                        Icon(
-                          Icons.manage_history_outlined,
-                          size: 20,
-                          color: colorState.primaryColor,
-                        ),
-                        "Log Modify Sync",
-                      ),
-
+                      // buildSettingsItem(
+                      //   Icon(
+                      //     Icons.manage_history_outlined,
+                      //     size: 20,
+                      //     color: colorState.primaryColor,
+                      //   ),
+                      //   "Log Modify Sync",
+                      // ),
                       InkWell(
                         splashColor: Colors.transparent,
                         highlightColor: Colors.transparent,

@@ -54,11 +54,16 @@ class PatientBillingController extends StateNotifier<PatientBillingState> {
   Future<void> searchPatient({
     required BuildContext context,
     required String body,
+    required int pageNumber,
   }) async {
     try {
       state = state.copyWith(isLoading: true);
       final SearchPatientResponseModel response =
-          await SearchPatientApi.searchPatientApi(context: context, body: body);
+          await SearchPatientApi.searchPatientApi(
+            context: context,
+            body: body,
+            PageNumber: pageNumber,
+          );
       log("response in controller :${response.toString()}");
       if (response.patientsList != null) {
         log(response.patientsList!.length.toString());

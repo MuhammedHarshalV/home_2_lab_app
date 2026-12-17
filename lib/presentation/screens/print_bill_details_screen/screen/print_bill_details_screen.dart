@@ -10,6 +10,8 @@ import 'package:icon_infoware/core/constants/app_constants.dart';
 import 'package:icon_infoware/core/errors/api_errors/api_errors.dart';
 
 import 'package:icon_infoware/core/themes/colors.dart';
+import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/above_bill_card.dart';
+import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/below_info_card.dart';
 import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/bill_info_card.dart';
 import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/hitech_demo_card.dart';
 import 'package:icon_infoware/presentation/screens/print_bill_details_screen/widget/hitech_demo_lab_info_card.dart';
@@ -30,6 +32,7 @@ class PrintBillDetailsScreen extends ConsumerWidget {
     final addTestState = ref.watch(addTestScreenProvider);
     final colorState = ref.watch(colorProvider);
     final printState = ref.watch(printProvider);
+    final spotbillingState = ref.watch(patientBillingProvider);
     ref.watch(patientBillingProvider);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
@@ -59,54 +62,66 @@ class PrintBillDetailsScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            HitechDemoCard(),
-                            // _buildDivider(),
-                            HitechDemoLabInfoCard(isCloser: false),
+                            //  HitechDemoCard(),
+                            AboveBillCard(),
+                            //  _buildDivider(),
+                            // HitechDemoLabInfoCard(isCloser: false),
 
                             //  _buildDivider(),
-                            // Padding(
-                            //   padding: const EdgeInsets.symmetric(
-                            //     horizontal: 16,
-                            //   ),
-                            //   child: _buildInfoRow(
-                            //     'NAME',
-                            //     ': ${spotbillingState.patientNameController.text}',
-                            //     null,
-                            //   ),
-                            // ),
-                            // Padding(
-                            //   padding: const EdgeInsets.symmetric(
-                            //     horizontal: 16,
-                            //   ),
-                            //   child: _buildInfoRow(
-                            //     'AGE/SEX',
-                            //     ': ${spotbillingState.ageController.text} Years/${spotbillingState.genderController.text}',
-                            //     null,
-                            //   ),
-                            // ),
-                            // Padding(
-                            //   padding: const EdgeInsets.symmetric(
-                            //     horizontal: 16,
-                            //   ),
-                            //   child: _buildInfoRow(
-                            //     'PHONE',
-                            //     ': ${spotbillingState.patientPhoneController.text}',
-                            //     null,
-                            //   ),
-                            // ),
-                            // Padding(
-                            //   padding: const EdgeInsets.symmetric(
-                            //     horizontal: 16,
-                            //   ),
-                            //   child: _buildInfoRow(
-                            //     'EMAIL',
-                            //     ': ${spotbillingState.patientEmailController.text}',
-                            //     null,
-                            //   ),
-                            // ),
+                            Container(
+                              margin: EdgeInsets.symmetric(horizontal: 8),
+                              decoration: BoxDecoration(
+                                border: Border.all(width: 2),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: Column(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                    child: _buildInfoRow(
+                                      'NAME',
+                                      ': ${spotbillingState.patientNameController.text}',
+                                      null,
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                    child: _buildInfoRow(
+                                      'AGE/SEX',
+                                      ': ${spotbillingState.ageController.text} Years/${spotbillingState.genderController.text}',
+                                      null,
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                    child: _buildInfoRow(
+                                      'PHONE',
+                                      ': ${spotbillingState.patientPhoneController.text}',
+                                      null,
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                    child: _buildInfoRow(
+                                      'EMAIL',
+                                      ': ${spotbillingState.patientEmailController.text}',
+                                      null,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            // _buildDivider(),
                             TestTableWidget(),
 
-                            //  _buildDivider(),
                             Column(
                               children: [
                                 if (num.tryParse(
@@ -187,24 +202,24 @@ class PrintBillDetailsScreen extends ConsumerWidget {
                                         .toString(),
                                     isLightBlue: true,
                                   ),
-                                BillingRowWidget(
-                                  label: 'Reporting Time : ',
-                                  amount: "13-NOV-2026 10:38 am",
-                                  isLightBlue: false,
-                                ),
+                                // BillingRowWidget(
+                                //   label: 'Reporting Time : ',
+                                //   amount: "13-NOV-2026 10:38 am",
+                                //   isLightBlue: false,
+                                // ),
                               ],
                             ),
                             // _buildBillingSummary(),
                             const SizedBox(height: 10),
-                            // _buildFooterNote(),
-                            // _buildDivider(),
-                            // BillFooterWidget(),
-                            LabBookingInfoWidget(
-                              userName: 'SANDRIYA',
-                              labQrData: 'https://example.com/find-labs',
-                              bookingQrData:
-                                  'https://example.com/book-appointment',
-                            ),
+                            _buildFooterNote(),
+                            _buildDivider(),
+                            BillFooterWidget(),
+                            // LabBookingInfoWidget(
+                            //   userName: 'SANDRIYA',
+                            //   labQrData: 'https://example.com/find-labs',
+                            //   bookingQrData:
+                            //       'https://example.com/book-appointment',
+                            // ),
                           ],
                         ),
                       ),
@@ -360,8 +375,8 @@ class PrintBillDetailsScreen extends ConsumerWidget {
               title,
               style: TextStyle(
                 color: color != null ? Colors.green : AppColors.appBlack,
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),
@@ -370,7 +385,7 @@ class PrintBillDetailsScreen extends ConsumerWidget {
               value,
               style: TextStyle(
                 color: AppColors.appBlack,
-                fontSize: 20,
+                fontSize: 15,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -383,8 +398,8 @@ class PrintBillDetailsScreen extends ConsumerWidget {
   Widget _buildFooterNote() {
     return const Center(
       child: Text(
-        '*** Result also available through E-mail & Whatsapp ***',
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+        ' \*\*\* RESULT ALSO AVAILABLE THROUGH E-MAIL & WHATSAPP \*\*\* ',
+        style: TextStyle(fontSize: 8, fontWeight: FontWeight.w700),
       ),
     );
   }

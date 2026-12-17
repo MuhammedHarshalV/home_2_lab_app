@@ -9,12 +9,13 @@ class SearchPatientApi {
   static Future<dynamic> searchPatientApi({
     required BuildContext context,
     required String body,
+    required int PageNumber,
   }) async {
     try {
       final response = await PostApiServices.callApi(
         context: context,
         url: ApiConstants.searchApi,
-        body: {"SrchVal": body},
+        body: {"SrchVal": body, "PageNumber": PageNumber, "PageSize": 20},
       );
 
       if (response == null || response.toString().isEmpty) {
@@ -23,7 +24,6 @@ class SearchPatientApi {
       }
 
       return SearchPatientResponseModel.fromJson(response);
-      
     } catch (e) {
       log("++++++++++++ catch log ${e.toString()}");
       return [];

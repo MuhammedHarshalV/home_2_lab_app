@@ -196,18 +196,22 @@ class LoginController extends StateNotifier<LoginState> {
         final SharedPreferences prefs = await SharedPreferences.getInstance();
         await prefs.setString('userName', userName);
         await prefs.setString('userId', (response?.userId ?? 0).toString());
+        await prefs.setBool('timerCard', (response?.timerCard ?? false));
 
         AppConstants.userName = userName;
         AppConstants.userId = (response?.userId ?? 0).toString();
+        AppConstants.isTime = (response?.timerCard ?? false);
         context.goNamed(AppRouteNames.pinSettingScreen.name);
       } else if (response?.success == false) {
         AppMessage.show(context, 'Invalid username or password');
+        context.goNamed(AppRouteNames.pinSettingScreen.name);
       }
     } catch (e) {
       log("Error: $e");
     } finally {
       // always runs even if crash — loading always stops
       state = state.copyWith(isCheckBaseUrl: false);
+      context.goNamed(AppRouteNames.pinSettingScreen.name);
     }
   }
 

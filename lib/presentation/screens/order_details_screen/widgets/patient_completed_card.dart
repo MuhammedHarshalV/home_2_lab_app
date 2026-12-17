@@ -177,7 +177,18 @@ class PatientCompletedCard extends ConsumerWidget {
                         return;
                       }
 
-                      final Uri url = Uri.parse(mapUrl);
+                      final coordinates = mapUrl.split(',');
+
+                      if (coordinates.length != 2) {
+                        return;
+                      }
+
+                      final latitude = coordinates[0].trim();
+                      final longitude = coordinates[1].trim();
+
+                      final Uri url = Uri.parse(
+                        'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+                      );
 
                       if (await canLaunchUrl(url)) {
                         await launchUrl(
@@ -208,7 +219,7 @@ class PatientCompletedCard extends ConsumerWidget {
                   SizedBox(width: 10),
                   InkWell(
                     onTap: () async {
-                      final phone = patient.patPhno?.trim() ?? '';
+                      final phone = patient.patMobno?.trim() ?? '';
 
                       if (phone.isNotEmpty) {
                         final Uri phoneUri = Uri(scheme: 'tel', path: phone);
@@ -222,8 +233,8 @@ class PatientCompletedCard extends ConsumerWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
                         color:
-                            (patient.patPhno?.trim().isEmpty ?? false) ||
-                                patient.bookMapUrl == null
+                            (patient.patMobno?.trim().isEmpty ?? false) ||
+                                patient.patMobno == null
                             ? const Color.fromARGB(255, 89, 248, 124)
                             : Colors.green,
                       ),
